@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Blade Barber Shop — Marcações</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+    <style>
+        /* [O teu CSS original mantido aqui para brevidade] */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --bg: #222223; --bg2: #1a1a1b; --bg3: #2a2a2b; --silver: #c8c8c8; --silver-light: #e8e8e8; --silver-dim: #888; --white: #F9F9F9; --border: rgba(200,200,200,0.12); --border-strong: rgba(200,200,200,0.25); }
+        body { background: var(--bg); color: var(--white); font-family: "Montserrat", sans-serif; font-weight: 300; overflow-x: hidden; }
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1rem 2.5rem; background: rgba(34,34,35,0.93); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+        .logo-text { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; letter-spacing: 0.1em; color: var(--white); }
+        section { padding: 8rem 4rem 4rem; }
+        .hero-title { font-family: "Cormorant Garamond", serif; font-size: clamp(3.2rem, 6.5vw, 5.8rem); line-height: 1.05; margin-bottom: 1.4rem; }
+        .form-box { background: var(--bg3); border: 1px solid var(--border); padding: 2.5rem; }
+        .fg { margin-bottom: 1rem; }
+        .fg label { display: block; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin-bottom: 0.45rem; }
+        .fg input, .fg select, .t-btn, .day-btn { width: 100%; background: rgba(249,249,249,0.04); border: 1px solid var(--border); color: var(--white); padding: 0.8rem; font-family: "Montserrat"; outline: none; transition: 0.3s; }
+        .days-grid, .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+        .day-btn, .t-btn { cursor: pointer; font-size: 0.7rem; }
+        .sel { background: var(--white) !important; color: var(--bg) !important; font-weight: bold; }
+        .submit-btn { width: 100%; padding: 1rem; background: var(--white); color: var(--bg); border: none; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-text">BLADE BARBER</div>
+</header>
+
+<section id="marcacao">
+    <div class="hero-title">Marca a tua <em>Sessão</em></div>
+    
+    <form action="https://formsubmit.co/TEU_EMAIL_AQUI@gmail.com" method="POST" class="form-box">
+        <input type="hidden" name="_subject" value="Nova Marcação - Blade Barber Shop">
+        
+        <div class="fg">
+            <label>Nome Completo</label>
+            <input type="text" name="nome" placeholder="Ex: João Silva" required>
+        </div>
+
+        <div class="fg">
+            <label>Serviço</label>
+            <select name="servico">
+                <option>Corte Clássico</option>
+                <option>Barba Ritual</option>
+                <option>Corte & Barba</option>
+            </select>
+        </div>
+
+        <div class="fg">
+            <label>Escolha o Dia</label>
+            <div class="days-grid">
+                <div class="day-btn" onclick="selectItem(this, 'dia_selecionado')">Seg 10</div>
+                <div class="day-btn" onclick="selectItem(this, 'dia_selecionado')">Ter 11</div>
+                <div class="day-btn" onclick="selectItem(this, 'dia_selecionado')">Qua 12</div>
+            </div>
+            <input type="hidden" name="dia" id="dia_selecionado" required>
+        </div>
+
+        <div class="fg">
+            <label>Escolha a Hora</label>
+            <div class="time-grid">
+                <div class="t-btn" onclick="selectItem(this, 'hora_selecionada')">09:00</div>
+                <div class="t-btn" onclick="selectItem(this, 'hora_selecionada')">10:00</div>
+                <div class="t-btn" onclick="selectItem(this, 'hora_selecionada')">11:00</div>
+            </div>
+            <input type="hidden" name="hora" id="hora_selecionada" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Confirmar Marcação</button>
+    </form>
+</section>
+
+<script>
+    function selectItem(element, inputId) {
+        // Remove seleção dos outros botões no mesmo grupo
+        const buttons = element.parentElement.children;
+        for (let btn of buttons) { btn.classList.remove('sel'); }
+        
+        // Adiciona seleção ao atual
+        element.classList.add('sel');
+        
+        // Guarda o valor no input escondido para enviar por email
+        document.getElementById(inputId).value = element.innerText;
+    }
+</script>
+
+</body>
+</html>
